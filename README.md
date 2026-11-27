@@ -181,6 +181,14 @@ Now, uPen v2's case is a sleek 12.5mm wide, and it was designed with Onshape.
 | uPen 3D Printed Parts | 1 | 1.00 | [Filament from local 3D printer](https://github.com/TheAbsoluteMin/u-pen/tree/main/v2_LATEST/v2_3D_Models/3D_Printing) |
 | Total | (USD) | $279.24 | Without Shipping |
 
+<details>
+<summary>
+  <h3>JLCPCB Pricing Breakdown</h3>
+</summary>
+<img width="1141" height="1017" alt="image" src="https://github.com/user-attachments/assets/4f965178-b0bc-4d63-bf31-cbf609c99510" />
+<img width="1247" height="350" alt="image" src="https://github.com/user-attachments/assets/ac418dcf-e0a3-4ce3-95c0-01861505bef8" />
+</details>
+
 ## Credits
 Thank you so much for generously funding and supporting the creation of uPen v2:
 - Hack Club
