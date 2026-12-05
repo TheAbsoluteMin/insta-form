@@ -829,3 +829,50 @@ TheAbsoluteMin
 **Total time spent: 2.4 hours**
 
 ---
+
+# Log 18: 12.1.2026 - 12.2.2026 - Coding!
+Coding hours tracked on Hackatime.
+
+Alright, it has been quite a while and I really wanted to finish this project, so I continued to work on the firmware. As I looked at the top where the pin definitions, and I realized that I did not list all of them. Thus, I decided to do that quickly.
+
+<img width="1448" height="400" alt="image" src="https://github.com/user-attachments/assets/20629380-07c6-4b52-8a08-2870fd1c5ef0" />
+
+I decided that I really wanted to integrate the OLED this time. I was scared since I had to eventually solder each tiny pin on the bare OLED FPC ribbon. It was my first soldering job, so I was not sure if I could even use it. Nevertheless, I began researching and writing the firmware for the OLED screen.
+
+I read through the OLED data sheet since I recalled that it needed special firmware for handling power on and power off timing.
+
+<img width="940" height="867" alt="image" src="https://github.com/user-attachments/assets/96234e69-2c27-4870-827d-34a60a908b10" />
+
+Looking through the commands and sequences of instructions required by the OLED really signaled that it required a lot more than a few lines of code!
+
+<img width="737" height="870" alt="image" src="https://github.com/user-attachments/assets/7b7cf8bd-f5a6-4ab7-8022-abd0f9bdb816" />
+<img width="795" height="912" alt="image" src="https://github.com/user-attachments/assets/c8af12e5-e14a-42c3-b9dc-9d435c5bfde1" />
+
+With some more research, I realized that I could simplify my OLED firmware by using a handy general function that handles every OLED command from power on to displaying text. I called it the commandScreen function.
+
+<img width="1022" height="125" alt="image" src="https://github.com/user-attachments/assets/441a1218-6abc-4996-9875-d205af744c37" />
+
+I then handled the power on sequence so that it matched the data sheet specifications. After the 3V3 line had stabled I could turn on the battery power access for the screen's charge pumps with OLED_EN. OLED_RES handles the OLED's on/off state, so I safely reset the screen.
+
+<img width="1025" height="230" alt="image" src="https://github.com/user-attachments/assets/28e20e8c-33fd-43e8-9d01-af7dfdec7f1a" />
+
+Then, I could configure the screen's hardware with hex codes that defined the OLED's display lines, brightness, and text orientation.
+
+<img width="1032" height="331" alt="image" src="https://github.com/user-attachments/assets/4744c7d1-c4f5-4cf5-9951-40524a4670c1" />
+
+Thankfully, the power off sequence was much simpler.
+
+<img width="1028" height="176" alt="image" src="https://github.com/user-attachments/assets/2e9d9ae2-6add-4e90-a189-5893a5d8d3f7" />
+
+Then, I wrote the function to handle text. This was a little more complex since I had to include variables for where the screen would start typing out the displayed text, what text row to display on, and the actual text to display. The MCU has to manually parse through each letter of the text string in order to translate each into pixel drawings. Those drawings are saved in a buffer before the entire text is displayed.
+
+<img width="1026" height="250" alt="image" src="https://github.com/user-attachments/assets/329a1e39-39fd-470e-8f33-30722ec73a3d" />
+
+The main loop revolves around user interaction with the button.
+
+<img width="1032" height="772" alt="image" src="https://github.com/user-attachments/assets/4ae8f89d-044f-4dd3-838f-7118d1af35e0" />
+
+
+**Total time spent: 2.4 hours**
+
+---
